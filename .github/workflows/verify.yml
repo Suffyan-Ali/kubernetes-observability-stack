@@ -1,0 +1,51 @@
+name: Observability drill
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: observe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  drill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Check the application, dashboards and cluster permissions
+        run: |
+          bash -n lab.sh
+          test -z "$(gofmt -l *.go)"
+          go vet ./...
+          go test -race -v ./...
+          python3 -m unittest -v
+      - name: Verify tool checksums and Prometheus rules
+        run: |
+          bash lab.sh tools
+          bash lab.sh rules
+      - name: Deploy the stack in a disposable kind cluster
+        run: bash lab.sh up
+      - name: Correlate a failed checkout and verify notification recovery
+        run: |
+          python3 -u verify.py
+          cat build/evidence.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Print diagnostics on failure
+        if: failure()
+        run: |
+          bash lab.sh k get pods -o wide || true
+          bash lab.sh k get events --sort-by=.metadata.creationTimestamp | tail -40 || true
+          for app in checkout inventory prometheus alertmanager loki tempo collector grafana inbox; do
+            bash lab.sh k logs "deploy/$app" --tail=8 || true
+          done
+      - name: Delete the lab cluster
+        if: always()
+        run: bash lab.sh down
