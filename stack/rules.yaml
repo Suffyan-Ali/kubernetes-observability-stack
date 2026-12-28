@@ -1,0 +1,36 @@
+groups:
+  - name: checkout
+    interval: 5s
+    rules:
+      - record: checkout:error_ratio:1m
+        expr: sum(rate(shop_requests_total{job="checkout",code="503"}[1m])) / sum(rate(shop_requests_total{job="checkout"}[1m]))
+      - record: checkout:error_ratio:5m
+        expr: sum(rate(shop_requests_total{job="checkout",code="503"}[5m])) / sum(rate(shop_requests_total{job="checkout"}[5m]))
+      - record: checkout:availability:1h
+        expr: 1 - sum(increase(shop_requests_total{job="checkout",code="503"}[1h])) / sum(increase(shop_requests_total{job="checkout"}[1h]))
+      - record: checkout:latency_good:1h
+        expr: sum(increase(shop_duration_seconds_bucket{job="checkout",le="0.3"}[1h])) / sum(increase(shop_duration_seconds_count{job="checkout"}[1h]))
+      - alert: CheckoutFastBurn
+        expr: |
+          (checkout:error_ratio:1m > 0.05)
+          and (checkout:error_ratio:5m > 0.05)
+          and (sum(increase(shop_requests_total{job="checkout"}[1m])) >= 20)
+        for: 10s
+        labels:
+          severity: page
+        annotations:
+          summary: Checkout is spending the availability budget above 5x in both windows
+          runbook_url: https://github.com/Suffyan-Ali/kubernetes-observability-stack/blob/main/docs/runbook.md
+      - alert: MonitoringTargetDown
+        expr: up{job=~"checkout|inventory|kubelet"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: Prometheus cannot scrape a required target
+      - alert: TelemetryExportFailed
+        expr: increase(shop_export_failures_total[2m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: The shop dropped a record or could not export telemetry

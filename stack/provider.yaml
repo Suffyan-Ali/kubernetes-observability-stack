@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Service reliability
+    orgId: 1
+    folder: Kubernetes lab
+    type: file
+    allowUiUpdates: false
+    updateIntervalSeconds: 15
+    options:
+      path: /dashboards

@@ -1,0 +1,55 @@
+rule_files: [rules.yaml]
+evaluation_interval: 5s
+tests:
+  - name: sustained ten percent errors consume ten times the budget
+    interval: 5s
+    input_series:
+      - series: 'shop_requests_total{job="checkout",code="200"}'
+        values: '0+9x90'
+      - series: 'shop_requests_total{job="checkout",code="503"}'
+        values: '0+1x90'
+    alert_rule_test:
+      - alertname: CheckoutFastBurn
+        eval_time: 6m
+        exp_alerts:
+          - exp_labels:
+              severity: page
+            exp_annotations:
+              summary: Checkout is spending the availability budget above 5x in both windows
+              runbook_url: https://github.com/Suffyan-Ali/kubernetes-observability-stack/blob/main/docs/runbook.md
+    promql_expr_test:
+      - expr: checkout:availability:1h
+        eval_time: 6m
+        exp_samples:
+          - labels: 'checkout:availability:1h{}'
+            value: 0.9
+  - name: one failure per minute is below the traffic floor
+    interval: 5s
+    input_series:
+      - series: 'shop_requests_total{job="checkout",code="503"}'
+        values: '0+0x10 1+0x10 2+0x10'
+    alert_rule_test:
+      - alertname: CheckoutFastBurn
+        eval_time: 2m
+        exp_alerts: []
+  - name: healthy traffic and the latency objective
+    interval: 5s
+    input_series:
+      - series: 'shop_requests_total{job="checkout",code="200"}'
+        values: '0+20x90'
+      - series: 'shop_requests_total{job="checkout",code="503"}'
+        values: '0+0x90'
+      - series: 'shop_duration_seconds_bucket{job="checkout",le="0.3"}'
+        values: '0+19x90'
+      - series: 'shop_duration_seconds_count{job="checkout"}'
+        values: '0+20x90'
+    alert_rule_test:
+      - alertname: CheckoutFastBurn
+        eval_time: 6m
+        exp_alerts: []
+    promql_expr_test:
+      - expr: checkout:latency_good:1h
+        eval_time: 6m
+        exp_samples:
+          - labels: 'checkout:latency_good:1h{}'
+            value: 0.95

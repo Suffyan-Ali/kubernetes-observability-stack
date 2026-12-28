@@ -1,0 +1,19 @@
+target: all
+server:
+  http_listen_port: 3200
+  grpc_listen_port: 9097
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        http:
+          endpoint: 0.0.0.0:4318
+storage:
+  trace:
+    backend: local
+    wal:
+      path: /data/tempo/wal
+    local:
+      path: /data/tempo/blocks
+usage_report:
+  reporting_enabled: false
