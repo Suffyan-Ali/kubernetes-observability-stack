@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 662" width="1200" height="662" role="img"><title>A resolved alert can leave an empty budget</title>
+<rect x="0" y="0" width="1200" height="662" rx="15" fill="#0a1729" stroke="none" stroke-width="1.7"/>
+<text x="42" y="48" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#4de4c3" font-weight="700" text-anchor="start" letter-spacing="2">04  /  KUBERNETES OBSERVABILITY</text>
+<text x="1158" y="48" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#b6c8dc" font-weight="700" text-anchor="end" letter-spacing="1">SUFFYAN ALI   /   02</text>
+<text x="40" y="107" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#eff6ff" font-weight="700" text-anchor="start" letter-spacing="0">A resolved alert can leave an empty budget</text>
+<text x="42" y="158" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#4de4c3" font-weight="700" text-anchor="start" letter-spacing="1">ILLUSTRATIVE EXAMPLE   /   ROLLING ONE-HOUR WINDOW</text>
+<rect x="42" y="187" width="301" height="92" rx="15" fill="#132941" stroke="#86beff" stroke-width="1.7"/>
+<text x="192.5" y="224" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#86beff" font-weight="700" text-anchor="middle" letter-spacing="0">1,000 requests</text>
+<text x="192.5" y="255" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">Counted at checkout</text>
+<rect x="449" y="187" width="301" height="92" rx="15" fill="#132941" stroke="#ffd184" stroke-width="1.7"/>
+<text x="599.5" y="224" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#ffd184" font-weight="700" text-anchor="middle" letter-spacing="0">10 allowed errors</text>
+<text x="599.5" y="255" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">99% availability target</text>
+<rect x="857" y="187" width="301" height="92" rx="15" fill="#132941" stroke="#ffa59b" stroke-width="1.7"/>
+<text x="1007.5" y="224" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#ffa59b" font-weight="700" text-anchor="middle" letter-spacing="0">20 actual errors</text>
+<text x="1007.5" y="255" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">98% availability</text>
+<path d="M345 233 L448 233" stroke="#b6c8dc" stroke-width="2.8" fill="none"/>
+<path d="M448 233 l-9 -6 v12 Z" fill="#b6c8dc"/>
+<path d="M752 233 L856 233" stroke="#b6c8dc" stroke-width="2.8" fill="none"/>
+<path d="M856 233 l-9 -6 v12 Z" fill="#b6c8dc"/>
+<text x="42" y="339" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#86beff" font-weight="700" text-anchor="start" letter-spacing="1">ERRORS IN THE MEASUREMENT WINDOW</text>
+<rect x="42" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="98" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="154" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="210" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="266" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="322" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="378" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="434" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="490" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="546" y="363" width="50" height="45" rx="5" fill="#ffd184" stroke="none" stroke-width="1.7"/>
+<rect x="602" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="658" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="714" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="770" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="826" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="882" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="938" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="994" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="1050" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<rect x="1106" y="363" width="50" height="45" rx="5" fill="#ffa59b" stroke="none" stroke-width="1.7"/>
+<text x="42" y="449" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#ffd184" font-weight="700" text-anchor="start" letter-spacing="0">10 within the budget</text>
+<text x="602" y="449" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#ffa59b" font-weight="700" text-anchor="start" letter-spacing="0">10 beyond the budget</text>
+<rect x="42" y="493" width="1116" height="124" rx="15" fill="#132941" stroke="none" stroke-width="1.7"/>
+<text x="66" y="536" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#4de4c3" font-weight="700" text-anchor="start" letter-spacing="0">Recent traffic can recover first</text>
+<text x="66" y="575" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#eff6ff" font-weight="400" text-anchor="start" letter-spacing="0">The last minute is healthy. Earlier failures still count until they leave the hour.</text>
+</svg>
