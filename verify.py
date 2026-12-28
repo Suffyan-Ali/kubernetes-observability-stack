@@ -3,6 +3,7 @@ import argparse
 import base64
 from contextlib import ExitStack
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -133,6 +134,26 @@ def active():
                for a in get("alertmanager", "/api/v2/alerts"))
 
 
+def query_panels():
+    """Use the actual provisioned dashboard definitions through the Grafana proxy."""
+    count = 0
+    missing = []
+    for uid in ("shop-slo", "cluster-resources"):
+        board = get("grafana", "/api/dashboards/uid/" + uid)["dashboard"]
+        for panel in board["panels"]:
+            query = panel["targets"][0]["expr"]
+            proxy = "/api/datasources/proxy/uid/" + panel["datasource"]["uid"]
+            rows = get("grafana", proxy + "/api/v1/query", {"query": query})["data"]["result"]
+            if not any(math.isfinite(float(row["value"][1])) for row in rows):
+                missing.append(panel["title"])
+            else:
+                count += 1
+    if missing:
+        print("Waiting for panel data:", ", ".join(missing), flush=True)
+        return False
+    return f"{count} panels returned finite samples" if count == 16 else False
+
+
 def drill(local):
     for job in ("checkout", "inventory", "prometheus") + (() if local else ("kubelet",)):
         wait(job + " scrape", lambda: metric(f'up{{job="{job}"}}') == 1)
@@ -164,6 +185,8 @@ def drill(local):
     report("Successful checkout", good["status"])
     wait("Recovery notification", lambda: not active() and get("inbox", "/alerts")["resolved"] > before["resolved"], 130)
     wait("Short window recovered", lambda: metric("checkout:error_ratio:1m") == 0)
+    if not local:
+        wait("Grafana dashboard queries", query_panels, 55)
     report("Important", "Alert resolution does not reset the rolling one-hour budget.")
 
 

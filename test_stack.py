@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from render import COMPONENTS, IMAGES, STACK, render
-from verify import log_proof, trace_proof
+from verify import log_proof, trace_proof, query_panels
 
 
 class Stack(unittest.TestCase):
@@ -58,6 +58,27 @@ class Stack(unittest.TestCase):
     def test_image_pins(self):
         for ref in IMAGES.values():
             self.assertRegex(ref, r"@sha256:[0-9a-f]{64}$")
+
+    @patch("verify.get")
+    def test_panel_query_validation(self, get):
+        rows = [{"value": [0, "0"]}]
+
+        def proxy(service, endpoint, params=None):
+            self.assertEqual(service, "grafana")
+            if endpoint.startswith("/api/dashboards/uid/"):
+                uid = endpoint.split("/")[-1]
+                return {"dashboard": json.loads((STACK / (uid + ".json")).read_text())}
+            self.assertEqual(endpoint, "/api/datasources/proxy/uid/prom/api/v1/query")
+            self.assertTrue(params["query"])
+            return {"data": {"result": rows}}
+
+        get.side_effect = proxy
+        self.assertIn("16 panels", query_panels())
+        with patch("builtins.print"):
+            rows[0]["value"][1] = "NaN"
+            self.assertFalse(query_panels())
+            rows.clear()
+            self.assertFalse(query_panels())
 
     @patch("verify.get")
     def test_both_services_required(self, get):
